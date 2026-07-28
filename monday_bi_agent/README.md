@@ -4,46 +4,43 @@ An AI-powered Business Intelligence agent that connects directly to Monday.com. 
 
 ---
 
-## ✨ Key Features
+## ✨ Academic & Project Highlights
 
-*   **Zero-Shot Analytics:** Ask questions like *"What revenue did we close this month?"* and the AI will route the query to deterministic math functions.
-*   **Dual-LLM Engine:** Run the agent using **OpenAI (GPT-4o)** or use **Groq (Llama-3.3-70b)** for lightning-fast, 100% free inference.
-*   **Conversational Memory:** The agent remembers the last 10 messages, allowing you to ask natural follow-up questions seamlessly.
-*   **Auto Data-Cleaning:** A resilient Pandas pipeline silently handles missing values, inconsistent text, and varying date formats.
+*   **Modern Web Architecture:** Built on a lightning-fast **FastAPI** backend with a custom **HTML5/JS** glassmorphic frontend. Fully containerized with **Docker**.
+*   **Zero-Shot Analytics:** Ask questions like *"What revenue did we close this month?"* and the AI will route the query to deterministic math functions using tool-calling.
+*   **Dual-LLM Engine:** Run the agent using **OpenAI (GPT-4o)** or use **Groq (Llama-3.3-70b)** for ultra-low latency, free inference.
+*   **Auto Data-Cleaning Pipeline:** A resilient Pandas pipeline silently handles missing values, inconsistent text, and varying date formats before rendering them in Chart.js.
 
 ---
 
 ## 🚀 Quick Setup Guide
 
-Get the agent running locally in 3 minutes.
+Get the complete environment running locally in 2 minutes using Docker.
 
-### 1. Install Requirements
-Make sure you have Python 3.9+ installed.
-```bash
-pip install -r requirements.txt
-```
-
-### 2. Configure Environment Variables
-Create a file named `.env` in the root folder of the project. You only need to provide an API key for the AI provider you want to use (Groq is free and recommended).
+### 1. Configure Environment Variables
+Create a file named `.env` in the root folder of the project.
 
 ```env
 # Monday.com API Token (Required)
 MONDAY_API_KEY="your_monday_v2_api_token"
 
 # Board IDs (Required)
-DEALS_BOARD_ID="1234567890"        # Replace with your Deals board ID
-WORK_ORDERS_BOARD_ID="0987654321" # Replace with your Work Orders board ID
+DEALS_BOARD_ID="1234567890"        
+WORK_ORDERS_BOARD_ID="0987654321" 
 
 # Choose ONE (or both) AI Providers:
-GROQ_API_KEY="gsk_your_groq_key"   # Get for free at console.groq.com
+GROQ_API_KEY="gsk_your_groq_key"   
 OPENAI_API_KEY="sk-your_openai_key"  
 ```
 
-### 3. Run the App
+### 2. Run with Docker Compose
+Make sure you have Docker Desktop installed.
 ```bash
-streamlit run app.py
+docker-compose up -d --build
 ```
-The dashboard will open automatically in your browser at `http://localhost:8501`.
+The dashboard will open automatically in your browser at `http://localhost:8000`.
+
+*(Alternatively, to run without Docker, you can run `pip install -r requirements.txt` followed by `python server.py`)*
 
 ---
 
@@ -67,17 +64,9 @@ To ensure the analytics math works perfectly, your Monday.com boards should foll
 
 ---
 
-## 🌐 Deploy to Streamlit Cloud (Optional)
+## ☁️ Deployment (Cloud Ready)
 
-Want to share this with others? You can host it for free!
+Because this project is containerized, it can be deployed anywhere:
 1. Upload this folder to a GitHub repository.
-2. Go to [share.streamlit.io](https://share.streamlit.io/) and click **New App**.
-3. Select your repository and set the main file to `app.py`.
-4. Click **Advanced Settings** and paste your `.env` variables into the **Secrets** box using TOML format:
-   ```toml
-   MONDAY_API_KEY="your_monday_v2_api_token"
-   GROQ_API_KEY="gsk_your_groq_key"
-   DEALS_BOARD_ID="1234567890"
-   WORK_ORDERS_BOARD_ID="0987654321"
-   ```
-5. Click **Deploy!**
+2. Deploy as a Docker Web Service on **Render, Railway, or AWS App Runner**.
+3. Add your `.env` variables in the cloud console.
