@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  monday-bi-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: monday_bi_agent_app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    restart: unless-stopped
+    volumes:
+      # Optional volume mounting for local CSV fallbacks
+      - ./Deal_funnel_Data.csv:/app/Deal_funnel_Data.csv:ro
+      - ./Work_Order_Tracker_Data.csv:/app/Work_Order_Tracker_Data.csv:ro

@@ -1,0 +1,16 @@
+{
+  "name": "monday_bi_agent",
+  "version": "1.0.0",
+  "description": "An AI-powered Business Intelligence agent that connects directly to Monday.com. It pulls messy data from your \"Work Orders\" and \"Deals\" boards, cleans it automatically, and lets you ask natural language questions to generate instant, data-backed executive insights.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "md-to-pdf": "^5.2.5"
+  }
+}
